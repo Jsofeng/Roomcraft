@@ -1,70 +1,175 @@
+<div align="center">
+
 # RoomCraft 3D
 
-**RoomCraft 3D** is an interactive 3D room modeling and AI furniture-planning web app. Upload a photo of your room (or pick a sample room), paste links to real furniture or electronics you're thinking of buying, drag true-to-scale 3D models around your space, and ask the voice-enabled AI Layout Advisor for placement advice or instant room changes.
+### See it in your room before you buy it.
+
+Upload a photo, drop in real products at true scale, and let a voice-enabled AI plan the layout with you.
+
+<br />
+
+![Hackathon](https://img.shields.io/badge/🥈_2nd_Place-Grok_Bot_Hackathon-F5B301?style=for-the-badge)
+
+![Next.js](https://img.shields.io/badge/Next.js_16-000000?style=flat-square&logo=nextdotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Tailwind](https://img.shields.io/badge/Tailwind_v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+![Three.js](https://img.shields.io/badge/Three.js-000000?style=flat-square&logo=threedotjs&logoColor=white)
+![Gemini](https://img.shields.io/badge/Gemini_Vision-4285F4?style=flat-square&logo=googlegemini&logoColor=white)
+![ElevenLabs](https://img.shields.io/badge/ElevenLabs_TTS-000000?style=flat-square&logo=elevenlabs&logoColor=white)
+
+[**Features**](#-features) · [**How It Works**](#-how-it-works) · [**Tech Stack**](#-tech-stack) · [**Getting Started**](#-getting-started) · [**Usage**](#-how-to-use-it)
+
+</div>
+
+<!--
+  Add a hero screenshot or demo GIF here:
+  <p align="center"><img src="docs/hero.gif" alt="RoomCraft 3D demo" width="90%" /></p>
+-->
 
 ---
 
-## What It Does
+## ✨ Features
 
-1. **Photo → 3D Room Reconstruction (`POST /api/analyze-room`)**
-   - Upload a photo of your room and **Gemini Vision** estimates room dimensions (`W × L × H`), wall/floor style, window & door placements, and existing furniture—rendering a scaled 3D room.
-   - Includes 3 built-in sample rooms (*Sunny Apartment Living Room*, *Modern Bedroom & Desk Nook*, *Blank Loft Studio*) for instant testing.
+<table>
+<tr>
+<td width="50%" valign="top">
 
-2. **Product Link or Name → True-to-Scale 3D Model & Cart (`POST /api/parse-product`)**
-   - Paste any product URL (IKEA, Amazon, Best Buy, etc.) or type a product description (e.g., `"65-inch LG OLED TV"`).
-   - Extracts real-world dimensions (`W × D × H`) and estimated price, spawns a scaled procedural 3D model into the room, and tracks it in a **New Purchases** shopping cart separate from your existing furniture.
+### 📸 Photo to 3D Room
+Upload a photo and **Gemini Vision** estimates room size, wall and floor style, windows, doors, and existing furniture, then builds a scaled 3D room.
 
-3. **Direct 3D Manipulation, Wall-Mounting & Spatial Checks**
-   - **Drag & Drop in 3D:** Click and drag items directly on the floor with 6-inch grid snapping, **Rotate 90°**, and **Snap to Wall**.
-   - **Wall-Mounting:** Toggle TVs and shelves between **On Stand** and **Wall-Mounted** on any wall (`N`, `E`, `S`, `W`).
-   - **Live Spatial Intelligence:** Tracks floor space used (`%` and sq ft) and flags overlapping furniture, out-of-bounds items, blocked door swings, or tight walkways (`< 24"`).
+Or start instantly with a sample room:
+`Sunny Apartment Living Room` · `Modern Bedroom & Desk Nook` · `Blank Loft Studio`
 
-4. **Voice-Enabled AI Layout Advisor (`POST /api/advise-layout` + `POST /api/speak`)**
-   - Ask layout questions (*"Where should I put this TV to avoid glare?"*) or give direct commands (*"add a lamp"*, *"add a 65-inch TV"*).
-   - Spawns requested items directly into the 3D scene, offers **1-click "Apply Suggestion"** layout moves, and speaks responses aloud via **ElevenLabs** (`eleven_flash_v2_5`).
+</td>
+<td width="50%" valign="top">
 
-5. **Studio Controls**
-   - **Lighting Presets:** *Morning*, *Golden*, and *Night* (with glowing TV/monitor screens and warm floor lamps).
-   - **Camera Modes:** Switch between *Orbit* (3D dollhouse) and *Eye-Level* view.
-   - **Auto-Save:** Room edits persist automatically in `localStorage`.
+### 🛒 Product Link to 3D Model
+Paste a URL (IKEA, Amazon, Best Buy...) or type a name like `"65-inch LG OLED TV"`. RoomCraft pulls real dimensions and price, spawns a scaled 3D model, and adds it to a **New Purchases** cart.
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 🖱️ Direct 3D Manipulation
+- **Drag and drop** on the floor with 6-inch grid snapping
+- **Rotate 90°** and **Snap to Wall**
+- **Wall-mount** TVs and shelves on any wall (`N` `E` `S` `W`)
+
+</td>
+<td width="50%" valign="top">
+
+### 📐 Live Spatial Checks
+Tracks floor space used (`%` and sq ft) and flags:
+- Overlapping furniture
+- Out-of-bounds items
+- Blocked door swings
+- Tight walkways (`< 24"`)
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 🎙️ Voice AI Layout Advisor
+Ask *"Where should I put this TV to avoid glare?"* or command *"add a 65-inch TV"*. The advisor spawns items into the scene, offers **1-click Apply Suggestion** moves, and speaks back through **ElevenLabs**.
+
+</td>
+<td width="50%" valign="top">
+
+### 🎬 Studio Controls
+- **Lighting:** Morning, Golden, Night (glowing screens and warm lamps)
+- **Camera:** Orbit dollhouse or Eye-Level
+- **Auto-save** to `localStorage`
+
+</td>
+</tr>
+</table>
+
+---
+
+## 🔄 How It Works
+
+```mermaid
+flowchart LR
+    A[📸 Room photo<br/>or sample room] -->|/api/analyze-room| B[Gemini Vision]
+    B --> C[🏠 Scaled 3D room]
+    D[🔗 Product link<br/>or name] -->|/api/parse-product| E[Dimensions + price]
+    E --> F[🪑 True-to-scale model<br/>+ New Purchases cart]
+    C --> G{{🧊 Interactive 3D scene}}
+    F --> G
+    H[🎙️ Question or command] -->|/api/advise-layout| I[Layout Advisor]
+    I --> G
+    I -->|/api/speak| J[🔊 ElevenLabs voice]
+```
+
+### API Routes
+
+| Route | Method | Purpose |
+| :-- | :-: | :-- |
+| `/api/analyze-room` | `POST` | Photo to room dimensions, finishes, openings, and furniture |
+| `/api/parse-product` | `POST` | Product URL or name to real dimensions and estimated price |
+| `/api/advise-layout` | `POST` | Placement advice, spawn commands, and applicable layout moves |
+| `/api/speak` | `POST` | Text-to-speech via ElevenLabs (`eleven_flash_v2_5`) |
 
 ---
 
 ## Tech Stack
 
-- **Framework:** Next.js 16 (App Router, TypeScript)
-- **Styling:** Tailwind CSS v4 + Lucide Icons
-- **3D Engine:** Three.js + `@react-three/fiber` + `@react-three/drei`
-- **AI & Voice:** `@google/genai` (`gemini-3.8-flash`) + ElevenLabs Text-to-Speech API
+| Layer | Tools |
+| :-- | :-- |
+| **Framework** | Next.js 16 (App Router, TypeScript) |
+| **Styling** | Tailwind CSS v4, Lucide Icons |
+| **3D Engine** | Three.js, `@react-three/fiber`, `@react-three/drei` |
+| **AI** | `@google/genai` (`gemini-3.8-flash`) |
+| **Voice** | ElevenLabs Text-to-Speech API |
 
 ---
 
 ## Getting Started
 
-1. **Install dependencies:**
-   ```bash
-   npm install
-   ```
+**1. Install dependencies**
 
-2. **Configure environment variables:**
-   Copy `env.example` to `.env.local` (or `.env`) and add your keys:
-   ```env
-   GEMINI_API_KEY=your_gemini_api_key_here
-   ELEVENLABS_API_KEY=your_elevenlabs_api_key_here
-   ```
-   *(Offline fallbacks are built in for room/product/layout routes, and browser speech synthesis is used if `ELEVENLABS_API_KEY` is omitted.)*
+```bash
+npm install
+```
 
-3. **Run the development server:**
-   ```bash
-   npm run dev
-   ```
-   Open [http://localhost:3000](http://localhost:3000) in your browser.
+**2. Configure environment variables**
+
+Copy `env.example` to `.env.local` (or `.env`) and add your keys:
+
+```env
+GEMINI_API_KEY=your_gemini_api_key_here
+ELEVENLABS_API_KEY=your_elevenlabs_api_key_here
+```
+
+> 💡 **No keys? No problem.** Offline fallbacks are built in for the room, product, and layout routes, and browser speech synthesis is used if `ELEVENLABS_API_KEY` is omitted.
+
+**3. Run the dev server**
+
+```bash
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) 
 
 ---
 
 ## How to Use It
 
-1. **Set Your Room:** Upload a room photo in the **Room** tab on the left, choose a sample room, or adjust width/length and floor finish (`Oak`, `Walnut`, `Concrete`, `Tile`).
-2. **Add Real Products:** Paste a product link or name into the top search bar and click **Add 3D Model** (or pick items from the **Catalog** tab).
-3. **Arrange & Check Fit:** Drag items on the 3D floor, use the bottom toolbar to rotate, snap to walls, or wall-mount a TV, and watch the bottom-left **Spatial Checks** pill for clearance warnings.
-4. **Ask the AI Advisor:** Type a question or command (like `"add a lamp"` or `"How do I free up walking space?"`) in the right panel, hear the response via ElevenLabs, and click **Apply** to update the 3D layout.
+| | Step | What to do |
+| :-: | :-- | :-- |
+| **1** |  **Set your room** | In the **Room** tab, upload a photo, pick a sample room, or set width, length, and floor finish (`Oak` `Walnut` `Concrete` `Tile`). |
+| **2** |  **Add real products** | Paste a link or name into the top search bar and click **Add 3D Model**, or pick from the **Catalog** tab. |
+| **3** |  **Arrange and check fit** | Drag items on the floor, use the bottom toolbar to rotate, snap, or wall-mount, and watch the **Spatial Checks** pill (bottom left) for clearance warnings. |
+| **4** |  **Ask the advisor** | Type `"add a lamp"` or `"How do I free up walking space?"` in the right panel, listen to the reply, and click **Apply** to update the layout. |
+
+---
+
+<div align="center">
+
+🥈 **2nd Place · Grok Bot Hackathon**
+
+Built with Next.js, Three.js, Gemini, and ElevenLabs.
+
+</div>
